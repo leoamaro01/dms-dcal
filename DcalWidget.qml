@@ -20,6 +20,7 @@ PluginComponent {
     property string eventSummary: ""
     property string eventStart: ""
     property string eventEnd: ""
+    property string eventUid: ""
     property bool isLoading: true
     property int refreshInterval: (pluginData.refreshInterval || 30) * 1000
     property int pillMaxWidth: pluginData.pillMaxWidth || 160
@@ -52,7 +53,8 @@ PluginComponent {
     property color timeColor: isNow ? "#66BB6A" : Theme.surfaceText
     property string scriptPath: PluginService.pluginDirectory + "/dcalUpcoming/get-next-event"
 
-    pillClickAction: () => toggleDcal() 
+    pillClickAction: () => toggleDcal()
+    pillRightClickAction: () => openEvent() 
 
     function formatTimeRemaining() {
         if (!hasEvent)
@@ -101,11 +103,20 @@ PluginComponent {
         case "EVENT_END":
             eventEnd = val;
             break;
+        case "EVENT_UID":
+            eventUid = val;
+            break;
         }
     }
 
     function toggleDcal() {
         Quickshell.execDetached(["dcal", "ipc", "ui.toggle", "view=day"]);
+    }
+
+    function openEvent() {
+        if (!eventUid || !eventStart)
+            return;
+        Quickshell.execDetached(["dcal", "ipc", "ui.openEvent", "uid=" + eventUid, "start=" + eventStart]);
     }
 
     Connections {

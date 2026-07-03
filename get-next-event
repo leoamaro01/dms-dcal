@@ -17,7 +17,7 @@ output=$(dcal ipc events.list from="${FROM}" to="${TO}" 2>/dev/null) || {
     exit 0
 }
 
-IFS=$'\t' read -r summary start end < <(echo "$output" | jq -r --argjson now "$NOW_EPOCH" --argjson nw "$NOW_WINDOW_SEC" --arg calIds "$CALENDAR_IDS" '
+IFS=$'\t' read -r summary start end uid < <(echo "$output" | jq -r --argjson now "$NOW_EPOCH" --argjson nw "$NOW_WINDOW_SEC" --arg calIds "$CALENDAR_IDS" '
     [.events[] | select(
         ($calIds == "" or (.calendarId as $cid | $calIds | split(",") | any(. == $cid))) and
         ((.start | fromdateiso8601) > $now or
@@ -28,9 +28,10 @@ IFS=$'\t' read -r summary start end < <(echo "$output" | jq -r --argjson now "$N
              $now < ($s + $window))
         ))
     )] | sort_by(.start) | first // empty |
-    "\(.summary)\t\(.start)\t\(.end // "")"
-' 2>/dev/null) || { summary=""; start=""; end=""; }
+    "\(.summary)\t\(.start)\t\(.end // "")\t\(.uid // "")"
+' 2>/dev/null) || { summary=""; start=""; end=""; uid=""; }
 
 echo "EVENT_SUMMARY=${summary}"
 echo "EVENT_START=${start}"
 echo "EVENT_END=${end}"
+echo "EVENT_UID=${uid}"
