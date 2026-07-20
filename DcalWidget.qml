@@ -110,7 +110,23 @@ PluginComponent {
     }
 
     function toggleDcal() {
-        Quickshell.execDetached(["dcal", "ipc", "ui.toggle", "view=day"]);
+        switch (pluginData.leftClickBehavior) {
+            case "default":
+                Quickshell.execDetached(["dcal", "ipc", "ui.toggle"]);
+                break;
+            case "month":
+                Quickshell.execDetached(["dcal", "ipc", "ui.toggle", "view=month"]);
+                break;
+            case "week":
+                Quickshell.execDetached(["dcal", "ipc", "ui.toggle", "view=week"]);
+                break;
+            case "day":
+                Quickshell.execDetached(["dcal", "ipc", "ui.toggle", "view=day"]);
+                break;
+            case "agenda":
+                Quickshell.execDetached(["dcal", "ipc", "ui.toggle", "view=agenda"]);
+                break;
+        }
     }
 
     function openEvent() {
