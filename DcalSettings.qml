@@ -92,6 +92,28 @@ PluginSettings {
 
     // ── General Settings ──
 
+    SelectionSetting {
+        settingKey: "leftClickBehavior"
+        label: I18n.tr("Open calendar on left click to")
+        options: [{
+            "label": I18n.tr("Default view"),
+            "value": "default"
+        }, {
+            "label": I18n.tr("Month view"),
+            "value": "month"
+        },{
+            "label": I18n.tr("Week view"),
+            "value": "week"
+        },{
+            "label": I18n.tr("Day view"),
+            "value": "day"
+        },{
+            "label": I18n.tr("Agenda view"),
+            "value": "agenda"
+        }]
+        defaultValue: "default"
+    }
+
     Item {
         width: parent.width
         implicitHeight: refreshSlider.implicitHeight
