@@ -6,6 +6,7 @@ import qs.Common
 import qs.Modules.Plugins
 import qs.Services
 import qs.Widgets
+import qs.DCommon.Widgets
 
 PluginComponent {
     id: root
@@ -353,7 +354,7 @@ PluginComponent {
 
                 spacing: Theme.spacingXS
 
-                DankIcon {
+                DIcon {
                     name: "calendar_today"
                     size: iconSize
                     color: root.hasEvent ? root.timeColor : Theme.surfaceVariantText
@@ -451,7 +452,7 @@ PluginComponent {
 
                 spacing: Theme.spacingXS || 4
 
-                DankIcon {
+                DIcon {
                     name: "calendar_today"
                     size: iconSize
                     color: root.hasEvent ? root.timeColor : Theme.surfaceVariantText
