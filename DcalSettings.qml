@@ -4,6 +4,7 @@ import qs.Common
 import qs.Widgets
 import qs.Modules.Plugins
 import qs.Services
+import qs.DCommon.Widgets
 
 PluginSettings {
     id: root
@@ -250,7 +251,7 @@ PluginSettings {
         spacing: Theme.spacingS
         visible: root.calendarsLoaded && root.availableCalendars.length > 0
 
-        DankToggle {
+        DToggle {
             width: parent.width
             text: "All Calendars"
             description: "Show events from every calendar"
@@ -281,7 +282,7 @@ PluginSettings {
             Repeater {
                 model: root.availableCalendars
 
-                DankToggle {
+                DToggle {
                     required property var modelData
                     width: parent.width
                     text: modelData.name
@@ -385,14 +386,14 @@ PluginSettings {
                             }
                         }
 
-                        DankActionButton {
+                        DActionButton {
                             id: expandBtn
                             iconName: expanded ? "expand_less" : "expand_more"
                             anchors.verticalCenter: parent.verticalCenter
                             onClicked: root.expandedVariantId = expanded ? "" : vId
                         }
 
-                        DankActionButton {
+                        DActionButton {
                             id: deleteBtn
                             iconName: "delete"
                             iconColor: Theme.error
@@ -413,7 +414,7 @@ PluginSettings {
                     topPadding: Theme.spacingS
                     leftPadding: Theme.spacingM
 
-                    DankToggle {
+                    DToggle {
                         width: parent.width - Theme.spacingM
                         text: "All Calendars"
                         checked: vCalendarIds.length === 0
@@ -437,7 +438,7 @@ PluginSettings {
                         Repeater {
                             model: root.availableCalendars
 
-                            DankToggle {
+                            DToggle {
                                 required property var modelData
                                 width: parent.width
                                 text: modelData.name
@@ -463,7 +464,7 @@ PluginSettings {
 
     // ── Add Instance Form ──
 
-    DankButton {
+    DButton {
         visible: !root.showAddForm && root.calendarsLoaded && root.availableCalendars.length > 0
         text: "Add Instance"
         iconName: "add"
@@ -485,7 +486,7 @@ PluginSettings {
             opacity: 0.15
         }
 
-        DankTextField {
+        DTextField {
             id: newInstanceName
             width: parent.width
             placeholderText: "Instance name (e.g. Work, Personal)"
@@ -499,7 +500,7 @@ PluginSettings {
             color: Theme.surfaceVariantText
         }
 
-        DankToggle {
+        DToggle {
             width: parent.width
             text: "All Calendars"
             checked: root.newInstanceCalendarIds.length === 0
@@ -523,7 +524,7 @@ PluginSettings {
             Repeater {
                 model: root.availableCalendars
 
-                DankToggle {
+                DToggle {
                     required property var modelData
                     width: parent.width
                     text: modelData.name
@@ -545,7 +546,7 @@ PluginSettings {
         Row {
             spacing: Theme.spacingS
 
-            DankButton {
+            DButton {
                 text: "Create"
                 enabled: newInstanceName.text.trim() !== ""
                 onClicked: {
@@ -558,7 +559,7 @@ PluginSettings {
                 }
             }
 
-            DankButton {
+            DButton {
                 text: "Cancel"
                 backgroundColor: Theme.surfaceVariant
                 textColor: Theme.surfaceText
